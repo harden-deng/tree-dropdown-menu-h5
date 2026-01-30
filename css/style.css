@@ -1,0 +1,761 @@
+  /* 全局重置 & 基础样式 - 统一20px间距规范，主题色#7b93a6 */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+body {
+    padding: 20px;
+    /* 统一全局内边距20px */
+    background-color: #f8f9fa;
+    min-width: 320px;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: #7b93a6;
+    /* 主主题色 */
+}
+
+.amount {
+    font-family: Consolas, "Microsoft YaHei", monospace;
+    font-weight: 600;
+}
+
+.highlight-amount {
+    color: #7b93a6;
+    /* 主题色高亮金额 */
+    font-size: 1.1em;
+}
+
+.highlight-amount-red {
+    color: #ff0000;
+    /* 主题色高亮金额 */
+    font-size: 1.1em;
+}
+
+.opt-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #7b93a6;
+    /* 主题色按钮 */
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.opt-btn:hover {
+    background-color: #687c8f;
+    /* 主题色深调-hover */
+}
+
+.opt-btn.secondary {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+.opt-btn.secondary:hover {
+    background-color: #dee2e6;
+}
+
+.fold-icon {
+    display: inline-block;
+    width: 24px;
+    height: 27px;
+    line-height: 1;
+    text-align: center;
+    font-size: 24px;
+    border-radius: 4px;
+    /* background-color: #eef2f5; */
+    /* 主题色浅背景-折叠按钮 */
+    color: #7b93a6;
+    cursor: pointer;
+    user-select: none;
+    margin-right: 10px;
+    transition: all 0.2s ease;
+}
+
+.fold-icon:hover {
+    background-color: #dce2e8;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 新增：主题色协调亮色徽标 - 事业部标签，活泼不突兀 */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    /* 更圆润的pill形状 */
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #e8f5e9;
+    /* 浅绿色背景，类似图片中的淡绿色 */
+    color: #4caf50;
+    /* 鲜艳的绿色文字，类似图片中的绿色 */
+    margin-left: 8px;
+    line-height: 1.4;
+    /* 添加柔和的发光效果，模拟图片中的边框/发光 */
+    box-shadow: 0 0 0 1px rgba(76, 175, 80, 0.2),
+        0 2px 4px rgba(76, 175, 80, 0.1);
+    transition: all 0.2s ease;
+}
+
+/* 添加hover效果，增强交互感 */
+.badge:hover {
+    box-shadow: 0 0 0 1px rgba(76, 175, 80, 0.3),
+        0 2px 6px rgba(76, 175, 80, 0.15);
+    transform: translateY(-1px);
+}
+
+/* 顶部筛选区 - 统一20px间距，主题色适配 */
+.filter-bar {
+    display: flex;
+    gap: 20px;
+    /* 统一间距20px */
+    margin-bottom: 20px;
+    /* 统一间距20px */
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 20px;
+    /* 统一内边距20px */
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+.filter-bar select,
+.filter-bar input {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    min-width: 120px;
+    transition: border-color 0.2s ease;
+}
+
+.filter-bar select:focus,
+.filter-bar input:focus {
+    outline: none;
+    border-color: #7b93a6;
+    /* 主题色聚焦边框 */
+    box-shadow: 0 0 0 2px rgba(123, 147, 166, 0.25);
+    /* 主题色聚焦阴影 */
+}
+
+.filter-bar button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #7b93a6;
+    /* 主题色按钮 */
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.filter-bar button:hover {
+    background-color: #687c8f;
+    /* 主题色深调-hover */
+}
+
+.filter-bar input {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* 卡片容器 - 统一20px上下间隙 */
+.card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* 统一间距20px */
+    width: 100%;
+}
+
+/* 公司卡片 - 统一20px内边距，主题色适配 */
+.company-card {
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    border: 1px solid #e9ecef;
+}
+
+.company-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.company-header {
+    padding: 20px;
+    /* 统一内边距20px */
+    background-color: #eef2f5;
+    /* 主题色浅背景-公司头部 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.company-info {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: #212529;
+}
+
+.company-stats {
+    display: flex;
+    gap: 20px;
+    /* 统一间距20px */
+    align-items: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+/* 项目列表 - 核心：项目卡片之间20px间距 */
+.project-list {
+    padding: 20px;
+    /* 统一内边距20px，取消左侧大缩进 */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* 项目卡片之间20px间距 */
+    /* 添加过渡效果 */
+    overflow: hidden;
+    transition: max-height 0.04s;
+    max-height: 5000px; /* 足够大的值，确保内容完全展开 */
+}
+
+/* 完全隐藏状态 - 用于控制显隐 */
+.project-list.hidden {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* 项目卡片 - 新增项目级统计样式，与公司卡片统一视觉 */
+.project-card {
+    background-color: #fff;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.project-card:hover {
+    background-color: #f8f9fa;
+    border-color: #ced4da;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.project-header {
+    padding: 20px;
+    /* 统一内边距20px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.project-info {
+    display: flex;
+    align-items: center;
+    height: auto;
+    font-weight: 600;
+    font-size: 14px;
+    color: #212529;
+}
+
+/* 项目统计 - 参照公司卡片样式，展示拟申请金额+资金来源 */
+.project-stats {
+    display: flex;
+    gap: 20px;
+    /* 统一间距20px */
+    align-items: center;
+    font-size: 14px;
+}
+
+/* 标段列表 - 核心修改：标段卡片之间10px间距（解决挨着的问题） */
+.section-list {
+    padding: 0 20px 20px;
+    /* 仅底部/右侧20px内边距，取消左侧缩进 */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* 关键：标段卡片之间固定10px垂直间距 */
+    /* 添加过渡效果 */
+    overflow: hidden;
+    transition: max-height 0.04s;
+    max-height: 5000px; /* 足够大的值，确保内容完全展开 */
+}
+
+/* 完全隐藏状态 - 用于控制显隐 */
+.section-list.hidden {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.section-card {
+    background-color: #fff;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    padding: 20px;
+    /* 统一内边距20px */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* 标段内元素20px间隙 */
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    margin-top: 10px;
+}
+
+.section-card:hover {
+    border-color: #dee2e6;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #e9ecef;
+    padding-bottom: 15px;
+}
+
+.section-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #212529;
+}
+
+.section-opt {
+    display: flex;
+    gap: 10px;
+}
+
+/* 标段数据 - 适配最多7个选项的弹性布局，自动换行，不挤压 */
+.section-data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    /* 自适应列数，适配多选项 */
+    gap: 20px;
+    /* 模块之间20px间隙 */
+}
+
+.data-module {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    /* 模块内元素间隙 */
+}
+
+.module-title {
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.item-label {
+    color: #6c757d;
+    white-space: nowrap;
+    /* 标签不换行 */
+}
+
+.item-value {
+    flex-shrink: 0;
+    /* 金额不挤压 */
+}
+
+/* 合计卡片 - 统一20px间距，主题色适配 */
+.total-card {
+    background-color: #eef2f5;
+    /* 主题色浅背景-与公司头部统一 */
+    border: 1px solid #dce2e8;
+    /* 主题色细边框 */
+    border-radius: 6px;
+    padding: 20px;
+    /* 统一内边距20px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+.total-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #7b93a6;
+    /* 主题色标题 */
+}
+
+.total-stats {
+    display: flex;
+    gap: 20px;
+    /* 统一间距20px */
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* 右侧抽屉弹窗 - 统一20px间距，主题色适配 */
+.mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 99;
+    display: none;
+}
+
+.mask.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 90%;
+    max-width: 600px;
+    height: 100vh;
+    background-color: #fff;
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.15);
+    transition: right 0.3s ease-out;
+    z-index: 100;
+    padding: 20px;
+    /* 统一内边距20px */
+    overflow-y: auto;
+    border-left: 1px solid #dee2e6;
+}
+
+.drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    /* 统一间距20px */
+    padding-bottom: 20px;
+    /* 统一间距20px */
+    border-bottom: 1px solid #e9ecef;
+}
+
+.drawer-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #212529;
+}
+
+.drawer-close {
+    font-size: 24px;
+    cursor: pointer;
+    color: #6c757d;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.drawer-close:hover {
+    color: #7b93a6;
+    /* 主题色hover */
+    background-color: #e9ecef;
+}
+
+.tab-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    /* 统一间距20px */
+    border-bottom: 1px solid #dee2e6;
+    /* overflow-x: auto; */
+}
+
+.tab-nav .tab-item {
+    padding: 12px 20px;
+    /* 统一内边距20px */
+    cursor: pointer;
+    color: #6c757d;
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.tab-nav .tab-item.active {
+    color: #7b93a6;
+    /* 主题色激活 */
+    font-weight: 600;
+}
+
+.tab-nav .tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #7b93a6;
+    /* 主题色标签下划线 */
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.drawer-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 20px;
+    /* 统一间距20px */
+}
+
+.drawer-table td {
+    padding: 12px 20px;
+    /* 统一内边距20px */
+    border: 1px solid #e9ecef;
+}
+
+.drawer-table td:first-child {
+    width: 35%;
+    background-color: #f8f9fa;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #495057;
+}
+
+.drawer-table td:last-child {
+    width: 65%;
+    color: #212529;
+}
+
+.drawer-footer {
+    margin-top: 20px;
+    /* 统一间距20px */
+    text-align: right;
+    padding-top: 20px;
+    /* 统一间距20px */
+    border-top: 1px solid #e9ecef;
+}
+
+/* 公司卡片统计项 - 竖向分割线：仅在「本月拟支付总计」右侧显示 */
+.stat-item-divider {
+    position: relative;
+    /* 作为伪元素的定位容器 */
+    padding-right: 20px;
+    /* 给分割线预留空间，避免与文字重叠 */
+}
+
+.stat-item-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    /* 垂直居中 */
+    width: 1px;
+    /* 分割线宽度，细线条更精致 */
+    height: 60%;
+    /* 分割线高度，不占满整个容器，视觉更柔和 */
+    background-color: #ced4da;
+    /* 分割线颜色，与原有边框色一致，协调不突兀 */
+}
+
+
+/* 移动端适配 - 同步标段10px间距，保持体验一致 */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+        /* 移动端小幅调整 */
+    }
+
+    .filter-bar {
+        padding: 16px;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .company-header,
+    .total-card {
+        padding: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .company-stats,
+    .total-stats,
+    .project-stats {
+        width: 100%;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        align-items: center;
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .project-list {
+        padding: 16px;
+        gap: 16px;
+        /* 移动端项目间距按比例缩为16px */
+    }
+
+    .section-list {
+        padding: 0 16px 16px;
+        gap: 10px;
+        /* 移动端同步10px标段间距 */
+    }
+
+    .section-card {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .section-data {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 12px;
+    }
+
+    .section-opt {
+        align-self: flex-end;
+    }
+
+    .drawer {
+        padding: 16px;
+    }
+
+    .drawer-header {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .badge {
+        padding: 2px 6px;
+        font-size: 11px;
+    }
+
+    .stat-item-divider::after {
+        display: none;
+    }
+
+    .stat-item-divider {
+        padding-right: 0;
+        margin-right: 0;
+        /* 移除预留空间，适配移动端布局 */
+    }
+}
+
+@media (max-width: 480px) {
+    .section-data {
+        grid-template-columns: 1fr;
+    }
+
+    .company-stats,
+    .project-stats,
+    .total-stats {
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        flex: 0 0 48%;
+        margin-bottom: 8px;
+    }
+
+    .filter-bar input {
+        min-width: 100%;
+    }
+
+    .project-stats {
+        gap: 12px;
+    }
+}
