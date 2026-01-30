@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目投资预算表-优化版</title>
+    <style>
+        /* 全局重置 & 基础样式 - 统一20px间距规范，主题色#7b93a6 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        body {
+            padding: 20px;
+            /* 统一全局内边距20px */
+            background-color: #f8f9fa;
+            min-width: 320px;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #7b93a6;
+            /* 主主题色 */
+        }
+
+        .amount {
+            font-family: Consolas, "Microsoft YaHei", monospace;
+            font-weight: 600;
+        }
+
+        .highlight-amount {
+            color: #7b93a6;
+            /* 主题色高亮金额 */
+            font-size: 1.1em;
+        }
+
+        .highlight-amount-red {
+            color: #ff0000;
+            /* 主题色高亮金额 */
+            font-size: 1.1em;
+        }
+
+        .opt-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            background-color: #7b93a6;
+            /* 主题色按钮 */
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s ease;
+        }
+
+        .opt-btn:hover {
+            background-color: #687c8f;
+            /* 主题色深调-hover */
+        }
+
+        .opt-btn.secondary {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+
+        .opt-btn.secondary:hover {
+            background-color: #dee2e6;
+        }
+
+        .fold-icon {
+            display: inline-block;
+            width: 24px;
+            height: 27px;
+            line-height: 1;
+            text-align: center;
+            font-size: 24px;
+            border-radius: 4px;
+            /* background-color: #eef2f5; */
+            /* 主题色浅背景-折叠按钮 */
+            color: #7b93a6;
+            cursor: pointer;
+            user-select: none;
+            margin-right: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .fold-icon:hover {
+            background-color: #dce2e8;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 新增：主题色协调亮色徽标 - 事业部标签，活泼不突兀 */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            /* 更圆润的pill形状 */
+            font-size: 12px;
+            font-weight: 600;
+            background-color: #e8f5e9;
+            /* 浅绿色背景，类似图片中的淡绿色 */
+            color: #4caf50;
+            /* 鲜艳的绿色文字，类似图片中的绿色 */
+            margin-left: 8px;
+            line-height: 1.4;
+            /* 添加柔和的发光效果，模拟图片中的边框/发光 */
+            box-shadow: 0 0 0 1px rgba(76, 175, 80, 0.2),
+                0 2px 4px rgba(76, 175, 80, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        /* 添加hover效果，增强交互感 */
+        .badge:hover {
+            box-shadow: 0 0 0 1px rgba(76, 175, 80, 0.3),
+                0 2px 6px rgba(76, 175, 80, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* 顶部筛选区 - 统一20px间距，主题色适配 */
+        .filter-bar {
+            display: flex;
+            gap: 20px;
+            /* 统一间距20px */
+            margin-bottom: 20px;
+            /* 统一间距20px */
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 20px;
+            /* 统一内边距20px */
+            background-color: #fff;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 120px;
+            transition: border-color 0.2s ease;
+        }
+
+        .filter-bar select:focus,
+        .filter-bar input:focus {
+            outline: none;
+            border-color: #7b93a6;
+            /* 主题色聚焦边框 */
+            box-shadow: 0 0 0 2px rgba(123, 147, 166, 0.25);
+            /* 主题色聚焦阴影 */
+        }
+
+        .filter-bar button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            background-color: #7b93a6;
+            /* 主题色按钮 */
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease;
+        }
+
+        .filter-bar button:hover {
+            background-color: #687c8f;
+            /* 主题色深调-hover */
+        }
+
+        .filter-bar input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        /* 卡片容器 - 统一20px上下间隙 */
+        .card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            /* 统一间距20px */
+            width: 100%;
+        }
+
+        /* 公司卡片 - 统一20px内边距，主题色适配 */
+        .company-card {
+            background-color: #fff;
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .company-card:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .company-header {
+            padding: 20px;
+            /* 统一内边距20px */
+            background-color: #eef2f5;
+            /* 主题色浅背景-公司头部 */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 16px;
+            color: #212529;
+        }
+
+        .company-stats {
+            display: flex;
+            gap: 20px;
+            /* 统一间距20px */
+            align-items: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 4px;
+        }
+
+        /* 项目列表 - 核心：项目卡片之间20px间距 */
+        .project-list {
+            padding: 20px;
+            /* 统一内边距20px，取消左侧大缩进 */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            /* 项目卡片之间20px间距 */
+            /* 添加过渡效果 */
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.5s ease, transform 0.3s ease, padding 0.4s ease;
+            max-height: 5000px; /* 足够大的值，确保内容完全展开 */
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 完全隐藏状态 - 用于控制显隐 */
+        .project-list.hidden {
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-4px);
+            padding-top: 0;
+            padding-bottom: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* 项目卡片 - 新增项目级统计样式，与公司卡片统一视觉 */
+        .project-card {
+            background-color: #fff;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .project-card:hover {
+            background-color: #f8f9fa;
+            border-color: #ced4da;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-header {
+            padding: 20px;
+            /* 统一内边距20px */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .project-info {
+            display: flex;
+            align-items: center;
+            height: auto;
+            font-weight: 600;
+            font-size: 14px;
+            color: #212529;
+        }
+
+        /* 项目统计 - 参照公司卡片样式，展示拟申请金额+资金来源 */
+        .project-stats {
+            display: flex;
+            gap: 20px;
+            /* 统一间距20px */
+            align-items: center;
+            font-size: 14px;
+        }
+
+        /* 标段列表 - 核心修改：标段卡片之间10px间距（解决挨着的问题） */
+        .section-list {
+            padding: 0 20px 20px;
+            /* 仅底部/右侧20px内边距，取消左侧缩进 */
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            /* 关键：标段卡片之间固定10px垂直间距 */
+            /* 添加过渡效果 */
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.5s ease, transform 0.3s ease, padding 0.4s ease;
+            max-height: 5000px; /* 足够大的值，确保内容完全展开 */
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 完全隐藏状态 - 用于控制显隐 */
+        .section-list.hidden {
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-4px);
+            padding-top: 0;
+            padding-bottom: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .section-card {
+            background-color: #fff;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+            padding: 20px;
+            /* 统一内边距20px */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            /* 标段内元素20px间隙 */
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            margin-top: 10px;
+        }
+
+        .section-card:hover {
+            border-color: #dee2e6;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #e9ecef;
+            padding-bottom: 15px;
+        }
+
+        .section-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #212529;
+        }
+
+        .section-opt {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* 标段数据 - 适配最多7个选项的弹性布局，自动换行，不挤压 */
+        .section-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            /* 自适应列数，适配多选项 */
+            gap: 20px;
+            /* 模块之间20px间隙 */
+        }
+
+        .data-module {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            /* 模块内元素间隙 */
+        }
+
+        .module-title {
+            font-size: 12px;
+            color: #6c757d;
+            font-weight: 600;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .item-label {
+            color: #6c757d;
+            white-space: nowrap;
+            /* 标签不换行 */
+        }
+
+        .item-value {
+            flex-shrink: 0;
+            /* 金额不挤压 */
+        }
+
+        /* 合计卡片 - 统一20px间距，主题色适配 */
+        .total-card {
+            background-color: #eef2f5;
+            /* 主题色浅背景-与公司头部统一 */
+            border: 1px solid #dce2e8;
+            /* 主题色细边框 */
+            border-radius: 6px;
+            padding: 20px;
+            /* 统一内边距20px */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .total-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #7b93a6;
+            /* 主题色标题 */
+        }
+
+        .total-stats {
+            display: flex;
+            gap: 20px;
+            /* 统一间距20px */
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* 右侧抽屉弹窗 - 统一20px间距，主题色适配 */
+        .mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 99;
+            display: none;
+        }
+
+        .mask.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 90%;
+            max-width: 600px;
+            height: 100vh;
+            background-color: #fff;
+            box-shadow: -2px 0 12px rgba(0, 0, 0, 0.15);
+            transition: right 0.3s ease-out;
+            z-index: 100;
+            padding: 20px;
+            /* 统一内边距20px */
+            overflow-y: auto;
+            border-left: 1px solid #dee2e6;
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            /* 统一间距20px */
+            padding-bottom: 20px;
+            /* 统一间距20px */
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .drawer-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #212529;
+        }
+
+        .drawer-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .drawer-close:hover {
+            color: #7b93a6;
+            /* 主题色hover */
+            background-color: #e9ecef;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            /* 统一间距20px */
+            border-bottom: 1px solid #dee2e6;
+            /* overflow-x: auto; */
+        }
+
+        .tab-nav .tab-item {
+            padding: 12px 20px;
+            /* 统一内边距20px */
+            cursor: pointer;
+            color: #6c757d;
+            white-space: nowrap;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .tab-nav .tab-item.active {
+            color: #7b93a6;
+            /* 主题色激活 */
+            font-weight: 600;
+        }
+
+        .tab-nav .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #7b93a6;
+            /* 主题色标签下划线 */
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .drawer-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 20px;
+            /* 统一间距20px */
+        }
+
+        .drawer-table td {
+            padding: 12px 20px;
+            /* 统一内边距20px */
+            border: 1px solid #e9ecef;
+        }
+
+        .drawer-table td:first-child {
+            width: 35%;
+            background-color: #f8f9fa;
+            font-weight: 600;
+            white-space: nowrap;
+            color: #495057;
+        }
+
+        .drawer-table td:last-child {
+            width: 65%;
+            color: #212529;
+        }
+
+        .drawer-footer {
+            margin-top: 20px;
+            /* 统一间距20px */
+            text-align: right;
+            padding-top: 20px;
+            /* 统一间距20px */
+            border-top: 1px solid #e9ecef;
+        }
+
+        /* 公司卡片统计项 - 竖向分割线：仅在「本月拟支付总计」右侧显示 */
+        .stat-item-divider {
+            position: relative;
+            /* 作为伪元素的定位容器 */
+            padding-right: 20px;
+            /* 给分割线预留空间，避免与文字重叠 */
+        }
+
+        .stat-item-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            /* 垂直居中 */
+            width: 1px;
+            /* 分割线宽度，细线条更精致 */
+            height: 60%;
+            /* 分割线高度，不占满整个容器，视觉更柔和 */
+            background-color: #ced4da;
+            /* 分割线颜色，与原有边框色一致，协调不突兀 */
+        }
+
+
+        /* 移动端适配 - 同步标段10px间距，保持体验一致 */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+                /* 移动端小幅调整 */
+            }
+
+            .filter-bar {
+                padding: 16px;
+                gap: 16px;
+                margin-bottom: 16px;
+            }
+
+            .company-header,
+            .total-card {
+                padding: 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .company-stats,
+            .total-stats,
+            .project-stats {
+                width: 100%;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+
+            .stat-item {
+                align-items: center;
+                flex: 1;
+                min-width: 80px;
+            }
+
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .project-list {
+                padding: 16px;
+                gap: 16px;
+                /* 移动端项目间距按比例缩为16px */
+            }
+
+            .section-list {
+                padding: 0 16px 16px;
+                gap: 10px;
+                /* 移动端同步10px标段间距 */
+            }
+
+            .section-card {
+                padding: 16px;
+                gap: 16px;
+            }
+
+            .section-data {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding-bottom: 12px;
+            }
+
+            .section-opt {
+                align-self: flex-end;
+            }
+
+            .drawer {
+                padding: 16px;
+            }
+
+            .drawer-header {
+                padding-bottom: 16px;
+                margin-bottom: 16px;
+            }
+
+            .badge {
+                padding: 2px 6px;
+                font-size: 11px;
+            }
+
+            .stat-item-divider::after {
+                display: none;
+            }
+
+            .stat-item-divider {
+                padding-right: 0;
+                margin-right: 0;
+                /* 移除预留空间，适配移动端布局 */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-data {
+                grid-template-columns: 1fr;
+            }
+
+            .company-stats,
+            .project-stats,
+            .total-stats {
+                flex-wrap: wrap;
+            }
+
+            .stat-item {
+                flex: 0 0 48%;
+                margin-bottom: 8px;
+            }
+
+            .filter-bar input {
+                min-width: 100%;
+            }
+
+            .project-stats {
+                gap: 12px;
+            }
+        }
+
+
+        
+    </style>
+</head>
+
+<body>
+    <!-- 顶部筛选区 - 保留原功能 -->
+    <div class="filter-bar">
+        <select id="companyFilter">
+            <option value="">全部公司</option>
+            <option value="上海公路投资建设发展有限公司">上海公路投资建设发展有限公司</option>
+        </select>
+        <select id="deptFilter">
+            <option value="">全部业务部门</option>
+            <option value="第一事业部">第一事业部</option>
+        </select>
+        <select id="projectFilter">
+            <option value="">全部项目</option>
+            <option value="S32公路（G1503公路-G15）">S32公路（G1503公路-G15）</option>
+            <option value="浦星公路（南行港路-人民）">浦星公路（南行港路-人民）</option>
+            <option value="G318沪青平公路（漕盈路-）">G318沪青平公路（漕盈路-）</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="搜索标段名称/金额">
+        <button id="exportSummary">搜索</button>
+        <button id="exportSummary">添加申报项</button>
+        <button id="exportDetail">提交预算</button>
+    </div>
+
+
+    <!-- 合计卡片 - 保留原样式 -->
+    <div class="total-card">
+        <div class="total-title">投资预算合计</div>
+        <div class="total-stats">
+            <div class="stat-item">
+                <span class="stat-label">工程费用</span>
+                <span class="amount">37,353,815.00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label"></span>
+                <span class="amount">+</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">农民工工资</span>
+                <span class="amount">43,394,416.00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label"></span>
+                <span class="amount">+</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">材料款</span>
+                <span class="amount">6,531,605.00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label"></span>
+                <span class="amount">=</span>
+            </div>
+            <div class="stat-item stat-item-divider">
+                <span class="stat-label">本月拟支付总计</span>
+                <span class="amount highlight-amount">80,748,231.00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">本月拟申请总计</span>
+                <span class="amount highlight-amount">80,748,231.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心卡片容器 - 结构不变，优化项目展示/间距/徽标 -->
+    <div class="card-container" id="cardContainer">
+        <!-- 公司卡片 -->
+        <div class="company-card" data-company="上海公路投资建设发展有限公司">
+
+            <div class="company-header">
+                <div class="company-info">
+                    <span class="fold-icon">+</span>
+                    <span>上海公路投资建设发展有限公司</span>
+                </div>
+                <div class="company-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">工程费用</span>
+                        <span class="amount">34,322,210.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label"></span>
+                        <span class="amount">+</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">农民工工资</span>
+                        <span class="amount">6,531,605.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label"></span>
+                        <span class="amount">=</span>
+                    </div>
+                    <div class="stat-item stat-item-divider">
+                        <span class="stat-label">本月拟支付总计</span>
+                        <span class="amount highlight-amount">80,748,231.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">本月拟申请总计</span>
+                        <span class="amount highlight-amount">80,748,231.00</span>
+                    </div>
+                    <!--<div class="section-opt">
+						<button class="opt-btn view-btn">查看/编辑</button>
+					</div>-->
+                </div>
+            </div>
+            <!-- 项目列表 - 初始隐藏，项目间距20px -->
+            <div class="project-list" id="projectList_上海公路投资建设发展有限公司">
+                <!-- S32公路项目卡片 - 优化：徽标+拟申请金额+资金来源 -->
+                <div class="project-card" data-parent="上海公路投资建设发展有限公司" data-project="S32公路（G1503公路-G15）">
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="fold-icon">+</span>
+                            <span>S32公路（G1503公路-G15）</span>
+                            <!-- 新增：事业部亮色徽标，替代原有文字，增加活泼性 -->
+                            <span class="badge">第一事业部</span>
+                            <span class="badge">代建</span>
+                            <span class="badge">续建</span>
+                        </div>
+                        <!-- 优化：参照公司卡片，展示拟申请金额+资金来源（市财力/专项债） -->
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">工程费用</span>
+                                <span class="amount">10,000,532.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">农民工工资</span>
+                                <span class="amount">43,394,416.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">=</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">本月拟支付合计</span>
+                                <span class="amount highlight-amount">53,394,948.00</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">可安排用款计划</span>
+                                <span class="amount highlight-amount">60,394,948.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">本月拟申请资金</span>
+                                <span class="amount highlight-amount">59,394,948.00</span>
+                            </div>
+
+                            <div class="section-opt">
+                                <button class="opt-btn view-btn">查看/编辑</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 标段列表 - 标段间距10px（已修改） -->
+                    <div class="section-list" id="sectionList_S32公路（G1503公路-G15）">
+                        <!-- 电力管线搬迁1标 -->
+                        <div class="section-card fade-in" data-parent="S32公路（G1503公路-G15）" data-section="电力管线搬迁1标">
+                            <div class="section-header">
+                                <div class="section-name">电力管线搬迁1标（管线搬迁）</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                    <div class="data-item"><span class="item-label">超长期国债</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">暂估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">其他费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 信息管线搬迁 -->
+                        <div class="section-card fade-in" data-parent="S32公路（G1503公路-G15）" data-section="信息管线搬迁">
+                            <div class="section-header">
+                                <div class="section-name">信息管线搬迁（管线搬迁费）</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                    <div class="data-item"><span class="item-label">超长期国债</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">城投资金</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">自有资金</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">银行贷款</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">其他融资</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">材料款</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">机械租赁费</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">设计费</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">监理费</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">其他费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 施工3标 -->
+                        <div class="section-card fade-in" data-parent="S32公路（G1503公路-G15）" data-section="施工3标">
+                            <div class="section-header">
+                                <div class="section-name">施工3标（建筑工程投资）</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">13,500,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">13,500,532.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">10,000,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">3,500,000.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">13,500,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">12,816,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">684,000.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浦星公路项目卡片 - 同版优化 -->
+                <div class="project-card" data-parent="上海公路投资建设发展有限公司" data-project="浦星公路（南行港路-人民）">
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="fold-icon">+</span>
+                            <span>浦星公路（南行港路-人民）</span>
+                            <span class="badge">第一事业部</span>
+                            <span class="badge">政府性(财力)</span>
+                            <span class="badge">新开</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">工程费用</span>
+                                <span class="amount">27,353,283.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">=</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">本月拟支付合计</span>
+                                <span class="amount highlight-amount-red">27,353,283.00</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">可安排用款计划</span>
+                                <span class="amount highlight-amount">20,394,948.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">本月拟申请资金</span>
+                                <span class="amount highlight-amount">-</span>
+                            </div>
+                            <div class="section-opt">
+                                <button class="opt-btn view-btn">查看/编辑</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-list" id="sectionList_浦星公路（南行港路-人民）">
+                        <!-- 浦星公路南段主体施工2 -->
+                        <div class="section-card fade-in" data-parent="浦星公路（南行港路-人民）" data-section="浦星公路南段主体施工2">
+                            <div class="section-header">
+                                <div class="section-name">浦星公路南段主体施工2</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">10,624,354.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">1,526,455.00</span></div>
+                                    <div class="data-item"><span class="item-label">材料款</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 浦星公路南段主体施工1 -->
+                        <div class="section-card fade-in" data-parent="浦星公路（南行港路-人民）" data-section="浦星公路南段主体施工1">
+                            <div class="section-header">
+                                <div class="section-name">浦星公路南段主体施工1</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">10,881,324.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">4,321,150.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- G318沪青平公路项目卡片 - 同版优化 -->
+                <div class="project-card" data-parent="上海公路投资建设发展有限公司" data-project="G318沪青平公路（漕盈路-）">
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="fold-icon">+</span>
+                            <span>G318沪青平公路（漕盈路-）</span>
+                            <span class="badge">第一事业部</span>
+                            <span class="badge">政府性(BOT)</span>
+                            <span class="badge">续建</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">工程费用</span>
+                                <span class="amount">3,504,855.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">=</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">本月拟支付合计</span>
+                                <span class="amount highlight-amount">3,504,855.00</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">可安排用款计划</span>
+                                <span class="amount highlight-amount">60,394,948.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">本月拟申请资金</span>
+                                <span class="amount highlight-amount">59,394,948.00</span>
+                            </div>
+                            <div class="section-opt">
+                                <button class="opt-btn view-btn">查看/编辑</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-list" id="sectionList_G318沪青平公路（漕盈路-）">
+                        <!-- 通信管线及设施搬迁工程 -->
+                        <div class="section-card fade-in" data-parent="G318沪青平公路（漕盈路-）" data-section="通信管线及设施搬迁工程">
+                            <div class="section-header">
+                                <div class="section-name">通信管线及设施搬迁工程</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="company-card" data-company="上海公路投资建设发展有限公司">
+
+            <div class="company-header">
+                <div class="company-info">
+                    <span class="fold-icon">+</span>
+                    <span>上海公路投资建设发展有限公司</span>
+                </div>
+                <div class="company-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">工程费用</span>
+                        <span class="amount">34,322,210.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label"></span>
+                        <span class="amount">+</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">农民工工资</span>
+                        <span class="amount">6,531,605.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label"></span>
+                        <span class="amount">=</span>
+                    </div>
+                    <div class="stat-item stat-item-divider">
+                        <span class="stat-label">本月拟支付总计</span>
+                        <span class="amount highlight-amount">80,748,231.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">本月拟申请总计</span>
+                        <span class="amount highlight-amount">80,748,231.00</span>
+                    </div>
+                    <!--<div class="section-opt">
+						<button class="opt-btn view-btn">查看/编辑</button>
+					</div>-->
+                </div>
+            </div>
+            <!-- 项目列表 - 初始隐藏，项目间距20px -->
+            <div class="project-list" id="projectList_1111公路投资建设发展有限公司_1">
+                <!-- S32公路项目卡片 - 优化：徽标+拟申请金额+资金来源 -->
+                <div class="project-card" data-parent="上海公路投资建设发展有限公司" data-project="S32公路（G1503公路-G15）">
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="fold-icon">+</span>
+                            <span>S32公路（G1503公路-G15）</span>
+                            <!-- 新增：事业部亮色徽标，替代原有文字，增加活泼性 -->
+                            <span class="badge">第一事业部</span>
+                            <span class="badge">代建</span>
+                            <span class="badge">续建</span>
+                        </div>
+                        <!-- 优化：参照公司卡片，展示拟申请金额+资金来源（市财力/专项债） -->
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">工程费用</span>
+                                <span class="amount">10,000,532.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">农民工工资</span>
+                                <span class="amount">43,394,416.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">=</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">本月拟支付合计</span>
+                                <span class="amount highlight-amount">53,394,948.00</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">可安排用款计划</span>
+                                <span class="amount highlight-amount">60,394,948.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">本月拟申请资金</span>
+                                <span class="amount highlight-amount">59,394,948.00</span>
+                            </div>
+
+                            <div class="section-opt">
+                                <button class="opt-btn view-btn">查看/编辑</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 标段列表 - 标段间距10px（已修改） -->
+                    <div class="section-list" id="sectionList_S32公路（G1503公路-G15）">
+                        <!-- 电力管线搬迁1标 -->
+                        <div class="section-card fade-in" data-parent="S32公路（G1503公路-G15）" data-section="电力管线搬迁1标">
+                            <div class="section-header">
+                                <div class="section-name">电力管线搬迁1标（管线搬迁）</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                    <div class="data-item"><span class="item-label">超长期国债</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">39,894,416.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">暂估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">其他费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 信息管线搬迁 -->
+                        <div class="section-card fade-in" data-parent="S32公路（G1503公路-G15）" data-section="信息管线搬迁">
+                            <div class="section-header">
+                                <div class="section-name">信息管线搬迁（管线搬迁费）</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                    <div class="data-item"><span class="item-label">超长期国债</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">城投资金</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">自有资金</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">银行贷款</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">其他融资</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">7,722,321.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">材料款</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">机械租赁费</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">设计费</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">监理费</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">其他费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 施工3标 -->
+                        <div class="section-card fade-in" data-parent="S32公路（G1503公路-G15）" data-section="施工3标">
+                            <div class="section-header">
+                                <div class="section-name">施工3标（建筑工程投资）</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">13,500,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">13,500,532.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">10,000,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">3,500,000.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">13,500,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">12,816,532.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">684,000.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浦星公路项目卡片 - 同版优化 -->
+                <div class="project-card" data-parent="上海公路投资建设发展有限公司" data-project="浦星公路（南行港路-人民）">
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="fold-icon">+</span>
+                            <span>浦星公路（南行港路-人民）</span>
+                            <span class="badge">第一事业部</span>
+                            <span class="badge">政府性(财力)</span>
+                            <span class="badge">新开</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">工程费用</span>
+                                <span class="amount">27,353,283.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">=</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">本月拟支付合计</span>
+                                <span class="amount highlight-amount-red">27,353,283.00</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">可安排用款计划</span>
+                                <span class="amount highlight-amount">20,394,948.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">本月拟申请资金</span>
+                                <span class="amount highlight-amount">-</span>
+                            </div>
+                            <div class="section-opt">
+                                <button class="opt-btn view-btn">查看/编辑</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-list" id="sectionList_浦星公路（南行港路-人民）">
+                        <!-- 浦星公路南段主体施工2 -->
+                        <div class="section-card fade-in" data-parent="浦星公路（南行港路-人民）" data-section="浦星公路南段主体施工2">
+                            <div class="section-header">
+                                <div class="section-name">浦星公路南段主体施工2</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">12,150,809.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">10,624,354.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">1,526,455.00</span></div>
+                                    <div class="data-item"><span class="item-label">材料款</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 浦星公路南段主体施工1 -->
+                        <div class="section-card fade-in" data-parent="浦星公路（南行港路-人民）" data-section="浦星公路南段主体施工1">
+                            <div class="section-header">
+                                <div class="section-name">浦星公路南段主体施工1</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">-</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">15,202,474.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">10,881,324.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">4,321,150.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- G318沪青平公路项目卡片 - 同版优化 -->
+                <div class="project-card" data-parent="上海公路投资建设发展有限公司" data-project="G318沪青平公路（漕盈路-）">
+                    <div class="project-header">
+                        <div class="project-info">
+                            <span class="fold-icon">+</span>
+                            <span>G318沪青平公路（漕盈路-）</span>
+                            <span class="badge">第一事业部</span>
+                            <span class="badge">政府性(BOT)</span>
+                            <span class="badge">续建</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">工程费用</span>
+                                <span class="amount">3,504,855.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label"></span>
+                                <span class="amount">=</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">本月拟支付合计</span>
+                                <span class="amount highlight-amount">3,504,855.00</span>
+                            </div>
+                            <div class="stat-item stat-item-divider">
+                                <span class="stat-label">可安排用款计划</span>
+                                <span class="amount highlight-amount">60,394,948.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">本月拟申请资金</span>
+                                <span class="amount highlight-amount">59,394,948.00</span>
+                            </div>
+                            <div class="section-opt">
+                                <button class="opt-btn view-btn">查看/编辑</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-list" id="sectionList_G318沪青平公路（漕盈路-）">
+                        <!-- 通信管线及设施搬迁工程 -->
+                        <div class="section-card fade-in" data-parent="G318沪青平公路（漕盈路-）" data-section="通信管线及设施搬迁工程">
+                            <div class="section-header">
+                                <div class="section-name">通信管线及设施搬迁工程</div>
+                                <div class="section-opt">
+                                    <button class="opt-btn view-btn">查看</button>
+                                </div>
+                            </div>
+                            <div class="section-data">
+                                <div class="data-module">
+                                    <div class="module-title">资金总计</div>
+                                    <div class="data-item"><span class="item-label">所有来源</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                    <div class="data-item"><span class="item-label">资金支付</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">支付渠道</div>
+                                    <div class="data-item"><span class="item-label">市财力</span><span
+                                            class="amount item-value">-</span></div>
+                                    <div class="data-item"><span class="item-label">专项债</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">用款性质</div>
+                                    <div class="data-item"><span class="item-label">确定性</span><span
+                                            class="amount item-value">3,504,855.00</span></div>
+                                    <div class="data-item"><span class="item-label">预估性</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                                <div class="data-module">
+                                    <div class="module-title">款项类型</div>
+                                    <div class="data-item"><span class="item-label">工程费用</span><span
+                                            class="amount item-value">0.00</span></div>
+                                    <div class="data-item"><span class="item-label">农民工工资</span><span
+                                            class="amount item-value">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧抽屉弹窗 - 保留原功能 -->
+    <div class="mask" id="mask"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title" id="drawerTitle">标段详情</h3>
+            <span class="drawer-close" id="drawerClose">×</span>
+        </div>
+        <div class="tab-nav">
+            <div class="tab-item active" data-tab="base">基础信息</div>
+            <div class="tab-item" data-tab="fund">资金信息</div>
+            <div class="tab-item" data-tab="use">用款&款项类型</div>
+        </div>
+        <div class="tab-content active" id="baseTab">
+            <table class="drawer-table">
+                <tr>
+                    <td>公司名称</td>
+                    <td id="drawerCompany">-</td>
+                </tr>
+                <tr>
+                    <td>业务部门</td>
+                    <td id="drawerDept">-</td>
+                </tr>
+                <tr>
+                    <td>项目名称</td>
+                    <td id="drawerProject">-</td>
+                </tr>
+                <tr>
+                    <td>标段名称</td>
+                    <td id="drawerSection">-</td>
+                </tr>
+            </table>
+        </div>
+        <div class="tab-content" id="fundTab">
+            <table class="drawer-table">
+                <tr>
+                    <td>所有来源</td>
+                    <td id="drawerAllSource">-</td>
+                </tr>
+                <tr>
+                    <td>资金支付</td>
+                    <td id="drawerFundPay">-</td>
+                </tr>
+                <tr>
+                    <td>资金支付(城投资金)</td>
+                    <td id="drawerFundPayCity">-</td>
+                </tr>
+                <tr>
+                    <td>市财力</td>
+                    <td id="drawerCityFinance">-</td>
+                </tr>
+                <tr>
+                    <td>专项债</td>
+                    <td id="drawerSpecialBond">-</td>
+                </tr>
+                <tr>
+                    <td>超长期国债</td>
+                    <td id="drawerLongBond">-</td>
+                </tr>
+            </table>
+        </div>
+        <div class="tab-content" id="useTab">
+            <table class="drawer-table">
+                <tr>
+                    <td>确定性</td>
+                    <td id="drawerCertain">-</td>
+                </tr>
+                <tr>
+                    <td>预估性</td>
+                    <td id="drawerEstimate">-</td>
+                </tr>
+                <tr>
+                    <td>工程费用</td>
+                    <td id="drawerProjectCost">-</td>
+                </tr>
+                <tr>
+                    <td>农民工工资</td>
+                    <td id="drawerWorkerWage">-</td>
+                </tr>
+            </table>
+        </div>
+        <div class="drawer-footer">
+            <button class="opt-btn" style="margin-right: 10px;">保存</button>
+            <button class="opt-btn secondary" id="drawerCancel">取消</button>
+        </div>
+    </div>
+
+    <script>
+        // 全局元素获取 - 保留原功能
+        const mask = document.getElementById('mask');
+        const drawer = document.getElementById('drawer');
+        const drawerClose = document.getElementById('drawerClose');
+        const drawerCancel = document.getElementById('drawerCancel');
+        const viewBtns = document.querySelectorAll('.view-btn');
+        const tabItems = document.querySelectorAll('.tab-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const companyFilter = document.getElementById('companyFilter');
+        const projectFilter = document.getElementById('projectFilter');
+        const exportSummary = document.getElementById('exportSummary');
+        const exportDetail = document.getElementById('exportDetail');
+        const searchInput = document.getElementById('searchInput');
+
+
+        // 初始化：为所有初始状态为隐藏的元素添加 hidden 类
+        // 注意：现在使用 hidden 类控制显隐
+        document.querySelectorAll('.project-list').forEach(el => {
+            el.classList.add('hidden');
+        });
+        document.querySelectorAll('.section-list').forEach(el => {
+            el.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.company-header').forEach(header => {
+            header.addEventListener('click', function () {
+                const companyCard = this.closest('.company-card');
+                if (!companyCard) return;
+
+                // 不使用 getElementById，而是查找紧挨着的同级 project-list
+                // 方法1：使用 nextElementSibling 查找紧挨着的下一个元素
+                let projectList = this.nextElementSibling;
+
+                // 如果下一个元素不是 project-list，则在 company-card 内查找第一个 project-list
+                if (!projectList || !projectList.classList.contains('project-list')) {
+                    projectList = companyCard.querySelector('.project-list');
+                }
+
+                if (!projectList) return;
+
+                const foldIcon = this.querySelector('.fold-icon');
+                if (!foldIcon) return;
+
+                // 检查是否已折叠
+                const isCollapsed = projectList.classList.contains('hidden');
+                
+                if (isCollapsed) {
+                    projectList.classList.remove('hidden');
+                    foldIcon.textContent = '-';
+                } else {
+                    // 折叠：添加 hidden 类
+                    projectList.classList.add('hidden');
+                    foldIcon.textContent = '+';
+                }
+                
+                // 如果折叠，同时折叠所有子项目
+                if (!isCollapsed) {
+                    companyCard.querySelectorAll('.project-card .fold-icon').forEach(icon => {
+                        icon.textContent = '+';
+                        const sectionList = icon.closest('.project-header').nextElementSibling;
+                        if (sectionList && sectionList.classList.contains('section-list')) {
+                            sectionList.classList.add('hidden');
+                        }
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('.project-header').forEach(header => {
+            header.addEventListener('click', function (e) {
+                // 阻止事件冒泡，避免触发其他点击事件
+                e.stopPropagation();
+
+                const projectCard = this.closest('.project-card');
+                if (!projectCard) return;
+
+                // 不使用 getElementById，而是查找紧挨着的同级 section-list
+                // 方法：使用 nextElementSibling 查找紧挨着的下一个元素
+                let sectionList = this.nextElementSibling;
+
+                // 如果下一个元素不是 section-list，则在 project-card 内查找第一个 section-list
+                if (!sectionList || !sectionList.classList.contains('section-list')) {
+                    sectionList = projectCard.querySelector('.section-list');
+                }
+
+                if (!sectionList) return;
+
+                const foldIcon = this.querySelector('.fold-icon');
+                if (!foldIcon) return;
+
+                // 检查是否已折叠
+                const isCollapsed = sectionList.classList.contains('hidden');
+                
+                if (isCollapsed) {
+                    // 展开：先移除 hidden 类
+                    sectionList.classList.remove('hidden');
+                    foldIcon.textContent = '-';
+                } else {
+                    // 折叠：添加 hidden 类
+                    sectionList.classList.add('hidden');
+                    foldIcon.textContent = '+';
+                }
+            });
+        });
+
+        // 2. 抽屉弹窗 - 保留原数据和功能
+        const sectionData = {
+            '电力管线搬迁1标': {
+                company: '上海公路投资建设发展有限公司',
+                dept: '第一事业部',
+                project: 'S32公路（G1503公路-G15）',
+                allSource: '39,894,416.00',
+                fundPay: '39,894,416.00',
+                fundPayCity: '39,894,416.00',
+                cityFinance: '-',
+                specialBond: '39,894,416.00',
+                longBond: '-',
+                certain: '39,894,416.00',
+                estimate: '0.00',
+                projectCost: '0.00',
+                workerWage: '0.00'
+            },
+            '信息管线搬迁': {
+                company: '上海公路投资建设发展有限公司',
+                dept: '第一事业部',
+                project: 'S32公路（G1503公路-G15）',
+                allSource: '7,722,321.00',
+                fundPay: '7,722,321.00',
+                fundPayCity: '7,722,321.00',
+                cityFinance: '-',
+                specialBond: '7,722,321.00',
+                longBond: '-',
+                certain: '7,722,321.00',
+                estimate: '0.00',
+                projectCost: '0.00',
+                workerWage: '0.00'
+            },
+            '施工3标': {
+                company: '上海公路投资建设发展有限公司',
+                dept: '第一事业部',
+                project: 'S32公路（G1503公路-G15）',
+                allSource: '13,500,532.00',
+                fundPay: '13,500,532.00',
+                fundPayCity: '13,500,532.00',
+                cityFinance: '10,000,532.00',
+                specialBond: '3,500,000.00',
+                longBond: '0.00',
+                certain: '13,500,532.00',
+                estimate: '0.00',
+                projectCost: '12,816,532.00',
+                workerWage: '684,000.00'
+            },
+            '浦星公路南段主体施工2': {
+                company: '上海公路投资建设发展有限公司',
+                dept: '第一事业部',
+                project: '浦星公路（南行港路-人民）',
+                allSource: '12,150,809.00',
+                fundPay: '12,150,809.00',
+                fundPayCity: '12,150,809.00',
+                cityFinance: '12,150,809.00',
+                specialBond: '-',
+                longBond: '-',
+                certain: '12,150,809.00',
+                estimate: '0.00',
+                projectCost: '10,624,354.00',
+                workerWage: '1,526,455.00'
+            },
+            '浦星公路南段主体施工1': {
+                company: '上海公路投资建设发展有限公司',
+                dept: '第一事业部',
+                project: '浦星公路（南行港路-人民）',
+                allSource: '15,202,474.00',
+                fundPay: '15,202,474.00',
+                fundPayCity: '15,202,474.00',
+                cityFinance: '15,202,474.00',
+                specialBond: '-',
+                longBond: '-',
+                certain: '15,202,474.00',
+                estimate: '0.00',
+                projectCost: '10,881,324.00',
+                workerWage: '4,321,150.00'
+            },
+            '通信管线及设施搬迁工程': {
+                company: '上海公路投资建设发展有限公司',
+                dept: '第一事业部',
+                project: 'G318沪青平公路（漕盈路-）',
+                allSource: '3,504,855.00',
+                fundPay: '3,504,855.00',
+                fundPayCity: '3,504,855.00',
+                cityFinance: '-',
+                specialBond: '3,504,855.00',
+                longBond: '-',
+                certain: '3,504,855.00',
+                estimate: '0.00',
+                projectCost: '0.00',
+                workerWage: '0.00'
+            }
+        };
+     
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation(); // 阻止事件冒泡，避免触发父元素的点击事件
+
+                // 检查按钮是在项目级别还是标段级别
+                const sectionCard = this.closest('.section-card');
+                const projectCard = this.closest('.project-card');
+
+                if (sectionCard) {
+                    // 标段级别的按钮：显示标段详情
+                    const section = sectionCard.dataset.section;
+                    const data = sectionData[section] || {};
+                    document.getElementById('drawerTitle').textContent = `标段详情：${section}`;
+                    document.getElementById('drawerCompany').textContent = data.company || '-';
+                    document.getElementById('drawerDept').textContent = data.dept || '-';
+                    document.getElementById('drawerProject').textContent = data.project || '-';
+                    document.getElementById('drawerSection').textContent = section || '-';
+                    document.getElementById('drawerAllSource').textContent = data.allSource || '-';
+                    document.getElementById('drawerFundPay').textContent = data.fundPay || '-';
+                    document.getElementById('drawerFundPayCity').textContent = data.fundPayCity || '-';
+                    document.getElementById('drawerCityFinance').textContent = data.cityFinance || '-';
+                    document.getElementById('drawerSpecialBond').textContent = data.specialBond || '-';
+                    document.getElementById('drawerLongBond').textContent = data.longBond || '-';
+                    document.getElementById('drawerCertain').textContent = data.certain || '-';
+                    document.getElementById('drawerEstimate').textContent = data.estimate || '-';
+                    document.getElementById('drawerProjectCost').textContent = data.projectCost || '-';
+                    document.getElementById('drawerWorkerWage').textContent = data.workerWage || '-';
+                } else if (projectCard) {
+                    // 项目级别的按钮：显示项目信息
+                    const projectName = projectCard.dataset.project;
+                    const companyName = projectCard.dataset.parent;
+                    document.getElementById('drawerTitle').textContent = `项目详情：${projectName}`;
+                    document.getElementById('drawerCompany').textContent = companyName || '-';
+                    document.getElementById('drawerDept').textContent = '-';
+                    document.getElementById('drawerProject').textContent = projectName || '-';
+                    document.getElementById('drawerSection').textContent = '-';
+                    // 项目级别的数据可以从项目卡片中提取，或者设置为默认值
+                    document.getElementById('drawerAllSource').textContent = '-';
+                    document.getElementById('drawerFundPay').textContent = '-';
+                    document.getElementById('drawerFundPayCity').textContent = '-';
+                    document.getElementById('drawerCityFinance').textContent = '-';
+                    document.getElementById('drawerSpecialBond').textContent = '-';
+                    document.getElementById('drawerLongBond').textContent = '-';
+                    document.getElementById('drawerCertain').textContent = '-';
+                    document.getElementById('drawerEstimate').textContent = '-';
+                    document.getElementById('drawerProjectCost').textContent = '-';
+                    document.getElementById('drawerWorkerWage').textContent = '-';
+                } else {
+                    // 如果都不匹配，可能是公司级别的按钮，不处理或显示提示
+                    console.warn('未找到对应的卡片元素');
+                    return;
+                }
+
+                drawer.classList.add('open');
+                mask.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeDrawer() {
+            drawer.classList.remove('open');
+            mask.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        drawerClose.addEventListener('click', closeDrawer);
+        drawerCancel.addEventListener('click', closeDrawer);
+        mask.addEventListener('click', function (e) {
+            if (e.target === mask) closeDrawer();
+        });
+
+        // 3. 抽屉标签页切换 - 保留原功能
+        tabItems.forEach(item => {
+            item.addEventListener('click', function () {
+                const tab = this.dataset.tab;
+                tabItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(`${tab}Tab`).classList.add('active');
+            });
+        });
+
+        // 4. 筛选&搜索功能 - 保留原逻辑
+        companyFilter.addEventListener('change', function () {
+            const val = this.value;
+            document.querySelectorAll('.company-card').forEach(card => {
+                card.style.display = !val || card.dataset.company === val ? 'block' : 'none';
+            });
+        });
+        projectFilter.addEventListener('change', function () {
+            const val = this.value;
+            if (!val) return;
+            const targetProject = document.querySelector(`.project-card[data-project="${val}"]`);
+            if (!targetProject) return;
+            const companyName = targetProject.dataset.parent;
+            const companyCard = document.querySelector(`.company-card[data-company="${companyName}"]`);
+            const companyProjectList = document.getElementById(`projectList_${companyName}`);
+            companyCard.querySelector('.fold-icon').textContent = '-';
+            companyProjectList.classList.remove('hidden');
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (card.dataset.project === val) {
+                    card.classList.remove('hidden');
+                    const sectionList = document.getElementById(`sectionList_${val}`);
+                    card.querySelector('.fold-icon').textContent = '-';
+                    sectionList.classList.remove('hidden');
+                    sectionList.classList.remove('collapsed');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+        searchInput.addEventListener('input', function (e) {
+            const keyword = e.target.value.trim().toLowerCase();
+            if (!keyword) {
+                document.querySelectorAll('.section-card').forEach(card => {
+                    card.style.display = 'block';
+                });
+                return;
+            }
+            document.querySelectorAll('.section-card').forEach(card => {
+                const sectionName = card.dataset.section.toLowerCase();
+                const isMatch = sectionName.includes(keyword);
+                card.style.display = isMatch ? 'block' : 'none';
+                if (isMatch) {
+                    const projectName = card.dataset.parent;
+                    const projectCard = document.querySelector(`.project-card[data-project="${projectName}"]`);
+                    const companyName = projectCard.dataset.parent;
+                    const companyCard = document.querySelector(`.company-card[data-company="${companyName}"]`);
+                    const companyProjectList = document.getElementById(`projectList_${companyName}`);
+                    const projectSectionList = document.getElementById(`sectionList_${projectName}`);
+                    companyCard.querySelector('.fold-icon').textContent = '-';
+                    companyProjectList.classList.remove('hidden');
+                    projectCard.querySelector('.fold-icon').textContent = '-';
+                    projectSectionList.classList.remove('hidden');
+                    projectSectionList.classList.remove('collapsed');
+                }
+            });
+        });
+
+        // 5. 导出功能 - 保留原提示
+        exportSummary.addEventListener('click', () => {
+            alert('✅ 汇总表导出中...\n即将生成公司/项目级汇总Excel文件');
+        });
+        exportDetail.addEventListener('click', () => {
+            alert('✅ 明细表导出中...\n即将生成全量标段明细Excel文件');
+        });
+
+        // 页面初始化
+        window.onload = function () {
+            console.log('✅ 项目投资预算表（优化版）加载完成，功能全部可用');
+        };
+    </script>
+</body>
+
+</html>
